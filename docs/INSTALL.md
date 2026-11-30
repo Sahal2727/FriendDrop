@@ -21,3 +21,7 @@ Open `http://localhost:8787`.
 ## Important
 
 The PC must remain powered on while it is acting as the FriendDrop server.
+
+
+### Large files
+FriendDrop uses 8 MiB chunked upload requests. This allows large files to be uploaded through services that impose per-request upload limits. The configured maximum file size is still enforced by FriendDrop.

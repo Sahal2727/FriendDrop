@@ -19,7 +19,7 @@ func main() {
     exe, err := os.Executable()
     if err != nil { fail(err) }
     base := filepath.Dir(exe)
-    appDir := filepath.Join(base, "FriendDrop-v11-Fixed")
+    appDir := filepath.Join(base, "FriendDrop-v11-Patch")
 
     // If the EXE is in a protected folder, fall back to LocalAppData.
     if err := os.MkdirAll(appDir, 0755); err != nil {

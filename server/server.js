@@ -21,6 +21,8 @@ const sessions = new Map();
 const downloadTokens = new Map();
 const SESSION_MS = 24 * 60 * 60 * 1000;
 const DOWNLOAD_TOKEN_MS = 10 * 60 * 1000;
+const CHUNK_SIZE = 8 * 1024 * 1024; // 8 MiB per request keeps uploads well below common proxy limits.
+const uploadSessions = new Map();
 
 function readConfig() {
   const raw = fs.readFileSync(CONFIG, "utf8").replace(/^\uFEFF/, "");
@@ -33,7 +35,10 @@ function readMeta(id) { try { return JSON.parse(fs.readFileSync(metaPath(id), "u
 function writeMeta(m) { fs.writeFileSync(metaPath(m.id), JSON.stringify(m, null, 2)); }
 function bytesUsed() {
   let total = 0;
-  for (const f of fs.readdirSync(FILES)) { try { total += fs.statSync(path.join(FILES, f)).size; } catch {} }
+  for (const f of fs.readdirSync(FILES)) {
+    if (!f.endsWith(".bin")) continue;
+    try { total += fs.statSync(path.join(FILES, f)).size; } catch {}
+  }
   return total;
 }
 function safeName(n) { return path.basename(n).replace(/[^\w.\- ()\[\]]/g, "_").slice(0, 180) || "file"; }
@@ -67,6 +72,20 @@ function requireAdmin(req, res, next) {
   if (!adminSession(req)) return res.status(401).json({ error: "Admin login required" });
   next();
 }
+function cleanupUploadTemps() {
+  for (const f of fs.readdirSync(FILES)) {
+    if (f.endsWith(".uploading")) { try { fs.unlinkSync(path.join(FILES, f)); } catch {} }
+  }
+}
+function purgeUploadSessions() {
+  const now = Date.now();
+  for (const [id, u] of uploadSessions) {
+    if (u.expiresAt < now) {
+      try { fs.unlinkSync(u.tempPath); } catch {}
+      uploadSessions.delete(id);
+    }
+  }
+}
 function purgeExpired() {
   const now = Date.now();
   for (const f of fs.readdirSync(META)) {
@@ -79,8 +98,10 @@ function purgeExpired() {
   }
   for (const [k, v] of downloadTokens) if (v.expiresAt < now) downloadTokens.delete(k);
 }
-setInterval(purgeExpired, 5 * 60 * 1000).unref();
+setInterval(() => { purgeExpired(); purgeUploadSessions(); }, 5 * 60 * 1000).unref();
+cleanupUploadTemps();
 purgeExpired();
+purgeUploadSessions();
 
 app.get("/health", (_, res) => res.json({ ok: true, service: "FriendDrop", usedBytes: bytesUsed(), storageLimitBytes: readConfig().storageLimitBytes }));
 
@@ -101,6 +122,94 @@ app.post("/api/admin/logout", (req, res) => {
   const token = cookieValue(req, "frienddrop_admin");
   sessions.delete(token);
   clearCookie(res, "frienddrop_admin");
+  res.json({ ok: true });
+});
+
+// Chunked upload API. The browser sends small independent requests instead of one
+// huge multipart request, which avoids large-request limits at reverse proxies/tunnels.
+app.post("/api/uploads/init", (req, res) => {
+  try {
+    const c = readConfig();
+    const name = safeName(String(req.body?.name || "file"));
+    const size = Number(req.body?.size);
+    const mime = String(req.body?.mime || "application/octet-stream").slice(0, 200);
+    const password = String(req.body?.password || "");
+    const maxFileSize = Number(c.maxFileSizeBytes);
+    const storageLimit = Number(c.storageLimitBytes);
+    if (!Number.isSafeInteger(size) || size < 1) return res.status(400).json({ error: "Invalid file size." });
+    if (size > maxFileSize) return res.status(413).json({ error: "Upload exceeds the configured maximum file size." });
+    if (!password || password.length < 4) return res.status(400).json({ error: "Password must be at least 4 characters." });
+    if (!Number.isFinite(storageLimit) || storageLimit < 1) return res.status(500).json({ error: "Invalid server storage limit." });
+    const reserved = [...uploadSessions.values()].reduce((n, u) => n + u.size, 0);
+    if (bytesUsed() + reserved + size > storageLimit) return res.status(413).json({ error: "Upload exceeds the configured storage limit." });
+
+    const id = crypto.randomBytes(12).toString("hex");
+    const token = crypto.randomBytes(32).toString("hex");
+    const tempPath = filePath(id) + ".uploading";
+    fs.writeFileSync(tempPath, Buffer.alloc(0));
+    const totalChunks = Math.ceil(size / CHUNK_SIZE);
+    const hp = hashPassword(password);
+    uploadSessions.set(id, {
+      id, token, tempPath, name, mime, size, totalChunks, received: new Set(),
+      salt: hp.salt, hash: hp.hash, createdAt: Date.now(),
+      expiresAt: Date.now() + 60 * 60 * 1000
+    });
+    res.json({ ok: true, id, token, size, totalChunks, chunkSize: CHUNK_SIZE });
+  } catch (e) {
+    res.status(500).json({ error: `Could not start upload: ${e.message}` });
+  }
+});
+
+app.get("/api/uploads/:id/status", (req, res) => {
+  const u = uploadSessions.get(req.params.id);
+  if (!u || u.expiresAt < Date.now() || req.headers["x-upload-token"] !== u.token) return res.status(404).json({ error: "Upload session not found" });
+  res.json({ id: u.id, size: u.size, totalChunks: u.totalChunks, received: [...u.received].sort((a,b) => a-b), chunkSize: CHUNK_SIZE });
+});
+
+app.put("/api/uploads/:id/chunks/:index", express.raw({ type: "application/octet-stream", limit: "16mb" }), (req, res) => {
+  const u = uploadSessions.get(req.params.id);
+  const index = Number(req.params.index);
+  if (!u || u.expiresAt < Date.now() || req.headers["x-upload-token"] !== u.token) return res.status(404).json({ error: "Upload session not found" });
+  if (!Number.isInteger(index) || index < 0 || index >= u.totalChunks) return res.status(400).json({ error: "Invalid chunk index." });
+  if (!Buffer.isBuffer(req.body)) return res.status(400).json({ error: "Chunk body is required." });
+  const expected = index === u.totalChunks - 1 ? u.size - index * CHUNK_SIZE : CHUNK_SIZE;
+  if (req.body.length !== expected) return res.status(400).json({ error: `Invalid chunk size. Expected ${expected} bytes.` });
+  try {
+    const fd = fs.openSync(u.tempPath, "r+");
+    fs.writeSync(fd, req.body, 0, req.body.length, index * CHUNK_SIZE);
+    fs.closeSync(fd);
+    u.received.add(index);
+    res.json({ ok: true, index, received: u.received.size, totalChunks: u.totalChunks });
+  } catch (e) {
+    res.status(500).json({ error: `Could not write chunk: ${e.message}` });
+  }
+});
+
+app.post("/api/uploads/:id/complete", (req, res) => {
+  const u = uploadSessions.get(req.params.id);
+  if (!u || u.expiresAt < Date.now() || req.headers["x-upload-token"] !== u.token) return res.status(404).json({ error: "Upload session not found" });
+  if (u.received.size !== u.totalChunks) return res.status(400).json({ error: `Upload is incomplete. Received ${u.received.size}/${u.totalChunks} chunks.` });
+  try {
+    const stat = fs.statSync(u.tempPath);
+    if (stat.size !== u.size) return res.status(400).json({ error: "Uploaded file size does not match the original file." });
+    const c = readConfig();
+    const finalPath = filePath(u.id);
+    fs.renameSync(u.tempPath, finalPath);
+    const m = { id: u.id, name: u.name, mime: u.mime, size: u.size, salt: u.salt, hash: u.hash, createdAt: u.createdAt, expiresAt: u.createdAt + Number(c.expiryHours) * 3600000 };
+    writeMeta(m);
+    uploadSessions.delete(u.id);
+    const base = String(c.publicBaseUrl || "").replace(/\/$/, "");
+    res.json({ ok: true, id: u.id, name: u.name, size: u.size, shareUrl: `${base}/s/${u.id}`, sharePath: `/s/${u.id}` });
+  } catch (e) {
+    res.status(500).json({ error: `Could not finalize upload: ${e.message}` });
+  }
+});
+
+app.delete("/api/uploads/:id", (req, res) => {
+  const u = uploadSessions.get(req.params.id);
+  if (!u || req.headers["x-upload-token"] !== u.token) return res.status(404).json({ error: "Upload session not found" });
+  try { fs.unlinkSync(u.tempPath); } catch {}
+  uploadSessions.delete(u.id);
   res.json({ ok: true });
 });
 

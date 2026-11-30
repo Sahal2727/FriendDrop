@@ -14,3 +14,7 @@ Get-FileHash .\FriendDrop.exe -Algorithm SHA256
 5. If the hash does not match, do not run the file.
 
 For maximum trust, build FriendDrop from source yourself.
+
+
+## Large uploads
+The web client uses 8 MiB upload chunks. Each chunk is independently authenticated with a random upload token, and the server validates chunk size, index, total size, and the configured storage/file limits before finalizing a share.

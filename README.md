@@ -6,13 +6,15 @@
 
 **FriendDrop** lets you upload files to your own computer and share them with friends using a simple link. It is designed to be lightweight, easy to understand, and self-hosted.
 
+> 🆕 **v1.1.0-beta:** large-file uploads now use 8 MiB chunks with automatic retries, so a 1 GB file does not have to be sent as one HTTP request.
+
 [Features](#features) · [Releases](#releases) · [Installation](#installation) · [How-it-works](#how-it-works) · [Security](#security) · [Legal](#legal) · [Contributing](#contributing)
 
 ---
 
 ## ✨ Features
 
-- 📁 Upload and share large files
+- 📁 Upload and share large files with chunked uploads
 - 🔐 Password-protected downloads
 - ⏱️ Optional link expiry
 - 💾 Your PC is the storage
@@ -21,17 +23,25 @@
 - 🖥️ Windows launcher
 - 🧩 Open-source code
 - ⚙️ Configurable storage and file-size limits
+- 🔄 Chunked uploads to handle files larger than a single proxy request
 
 ## 📸 Screenshots
 
-Add screenshots of the FriendDrop interface here:
+### File selection
 
-```text
-docs/screenshots/
-├── home.png
-├── upload.png
-└── download.png
-```
+![FriendDrop file selection](docs/screenshots/01-file-selected.png)
+
+### Share link created
+
+![FriendDrop share link](docs/screenshots/02-share-link-created.png)
+
+### Password-protected download
+
+![FriendDrop password download](docs/screenshots/03-password-download.png)
+
+### Large-file chunked upload
+
+![FriendDrop chunked large-file upload](docs/screenshots/04-chunked-large-upload.png)
 
 ## 📦 Releases
 
@@ -45,7 +55,7 @@ Each release may include:
 - 🔐 `SHA256SUMS.txt` — checksum for verifying the download
 - 📝 Release notes describing changes, fixes, and known issues
 
-> ⚠️ **Beta notice:** FriendDrop is still under active development. Always read the release notes before installing a new version, and keep backups of important files.
+> ⚠️ **Beta notice:** FriendDrop is still under active development. Always read the release notes before installing a new version, and keep backups of important files. Large uploads are sent as smaller chunks so a single huge HTTP request is not required.
 
 The `release/` folder in this repository contains release-related files for development/reference. **The GitHub Releases page is the official place for users to download published versions.**
 
