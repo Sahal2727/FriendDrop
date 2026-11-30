@@ -1,47 +1,66 @@
 # FriendDrop Beta
 
-> ⚠️ **BETA:** FriendDrop is still under development and is not considered 100% production-ready. Expect bugs, breaking changes, and possible data loss. Keep backups of important files.
+> ⚠️ **BETA:** FriendDrop is still under development. Bugs, breaking changes, or data loss are possible. Keep backups of important files.
 
-> Simple, private file sharing from your own PC.
+> **Simple, private file sharing from your own PC.**
 
-**FriendDrop** lets you upload files to your own computer and share them with friends using a simple link. It is designed to be lightweight, easy to understand, and self-hosted.
+FriendDrop lets you upload files to your own computer and give friends a download link.
 
-> 🆕 **v1.1.0-beta:** large-file uploads now use 8 MiB chunks with automatic retries, so a 1 GB file does not have to be sent as one HTTP request.
+## 🚀 Want to install FriendDrop?
 
-[Features](#features) · [Admin Panel](#admin-panel) · [Releases](#releases) · [Installation](#installation) · [How-it-works](#how-it-works) · [Security](#security) · [Legal](#legal) · [Contributing](#contributing)
+**Start here:** [Complete Installation Guide](docs/INSTALL.md)
 
----
+The installation guide explains:
+- What you need to install
+- What to download
+- Where to download it
+- How to start FriendDrop
+- The first-time admin username and password
+- How to change the admin password
+- How to make a public sharing link
+- How to use the Admin Panel
+- How to run FriendDrop from source
 
 ## ✨ Features
 
-- 📁 Upload and share large files with chunked uploads
+- 📁 Share large files with chunked uploads
 - 🔐 Password-protected downloads
-- ⏱️ Optional link expiry
-- 💾 Your PC is the storage
-- 🌐 Optional Cloudflare Quick Tunnel for public access
-- 📱 Responsive interface for phones and PCs
+- ⏱️ Automatic link expiry
+- 💾 Files are stored on your own PC
+- 🌐 Optional public sharing with Cloudflare Quick Tunnel
+- 📱 Works on phones and PCs
 - 🖥️ Windows launcher
-- 🧩 Open-source code
-- ⚙️ Configurable storage and file-size limits
-- 🔄 Chunked uploads to handle files larger than a single proxy request
+- ⚙️ Storage and file-size settings
+- 🗑️ Admin file management
+- 🧩 Open-source
+
+## 🔐 First-time Admin Login
+
+The default admin login in the included configuration is:
+
+**Username:** `admin`  
+**Password:** `CHANGE-ME`
+
+> ⚠️ **Important:** Change the default password as soon as you log in. Do not share your admin password with anyone.
+
+The Admin Panel lets you manage your FriendDrop server.
 
 ## ⚙️ Admin Panel
 
-FriendDrop has a simple **Admin Panel** where you can manage your server.
+The Admin Panel is the place where you control FriendDrop.
 
-After starting FriendDrop, open the Admin Panel and sign in with your admin password.
+You can:
 
-From the Admin Panel, you can:
+- 📊 Check how much storage is being used
+- 📁 View uploaded files
+- 🗑️ Delete files
+- ⚙️ Change the storage limit
+- 📦 Change the maximum file size
+- ⏱️ Change file expiry time
+- 🌐 Change public/API URLs
+- 🔐 Change the admin password
 
-- 📊 Check your storage usage
-- 📁 See the files stored on your server
-- 🗑️ Delete files you no longer need
-- ⚙️ Change storage and file-size limits
-- 🔐 Manage your server securely
-
-**In simple words:** the Admin Panel is the place where you control and manage your FriendDrop server.
-
-> 🔒 Keep your admin password private. Never share it with friends or include it in screenshots.
+**In simple words:** if you want to control your FriendDrop server, use the Admin Panel.
 
 ## 📸 Screenshots
 
@@ -61,42 +80,136 @@ From the Admin Panel, you can:
 
 ![FriendDrop chunked large-file upload](docs/screenshots/04-chunked-large-upload.png)
 
-## 📦 Releases
+## 📦 Download
 
-Official FriendDrop builds are published on the GitHub **Releases** page.
+Download FriendDrop from the **GitHub Releases** page:
 
-👉 **[View all FriendDrop releases](../../releases)**
+**[Download the latest FriendDrop release](../../releases)**
 
-Each release may include:
+For normal Windows users, the main file you need is:
 
-- 🖥️ `FriendDrop.exe` — Windows launcher
-- 🔐 `SHA256SUMS.txt` — checksum for verifying the download
-- 📝 Release notes describing changes, fixes, and known issues
+`FriendDrop.exe`
 
-> ⚠️ **Beta notice:** FriendDrop is still under active development. Always read the release notes before installing a new version, and keep backups of important files. Large uploads are sent as smaller chunks so a single huge HTTP request is not required.
+> The launcher does **not** include Node.js or Cloudflared. Follow the [Installation Guide](docs/INSTALL.md) to install the required software.
 
-The `release/` folder in this repository contains release-related files for development/reference. **The GitHub Releases page is the official place for users to download published versions.**
+## 🖥️ What you need
 
-## 🚀 Installation
+For the easiest setup:
 
-### Requirements
-
-- Windows 10/11
+- Windows 10 or Windows 11
 - Node.js LTS
-- Internet connection for public sharing
-- `cloudflared` only if you want public links through a Cloudflare Quick Tunnel
+- `cloudflared` if you want public internet links
+- FriendDrop.exe
 
-### Option 1 — FriendDrop.exe
+You do **not** need Node.js to understand or edit the FriendDrop website, but the FriendDrop server requires Node.js to run.
 
-1. Download the latest `FriendDrop.exe` from **Releases**.
-2. Put it in a normal folder such as `C:\FriendDrop`.
-3. Double-click `FriendDrop.exe`.
-4. Follow the instructions shown by the launcher.
-5. Keep FriendDrop running while you are sharing files.
+## 🚀 Quick Start
 
-> The launcher does not include Node.js or Cloudflared. These are installed separately.
+For the complete instructions, use the [Installation Guide](docs/INSTALL.md).
 
-### Option 2 — Run from source
+The basic process is:
+
+1. Install Node.js LTS.
+2. Install `cloudflared` if you want public sharing.
+3. Download `FriendDrop.exe` from Releases.
+4. Start FriendDrop.
+5. Open the local FriendDrop page.
+6. Log in to the Admin Panel with:
+   - Username: `admin`
+   - Password: `CHANGE-ME`
+7. Change the default admin password.
+8. Upload a file.
+9. Create a share link.
+10. Send the link and download password to your friend.
+
+## 🌐 Public Sharing
+
+FriendDrop can use a **Cloudflare Quick Tunnel** to make your local server accessible from the internet.
+
+The public address can change when FriendDrop is restarted.
+
+For permanent hosting, use a properly configured Cloudflare named tunnel and your own domain.
+
+> 🔒 Never share your Admin Panel password with friends.
+
+## 📦 File Limits
+
+The default configuration includes:
+
+- **Storage limit:** 10 GB
+- **Maximum file size:** 5 GB
+- **Default link expiry:** 72 hours
+- **Upload chunk size:** 8 MiB
+
+These settings can be changed from the Admin Panel.
+
+## 🔄 Large File Uploads
+
+FriendDrop splits large uploads into smaller **8 MiB chunks**.
+
+This means a large file does not have to be sent as one huge request. Failed chunks can be retried, making large uploads more reliable.
+
+## 🔄 How FriendDrop Works
+
+```text
+Your PC
+  │
+  ├── FriendDrop server
+  │       │
+  │       └── Stores your files locally
+  │
+  └── Cloudflare Quick Tunnel (optional)
+          │
+          ▼
+       Internet
+          │
+          ▼
+      Your friend
+```
+
+Your PC is the server and storage.
+
+## 🔒 Security
+
+FriendDrop includes:
+
+- Password-protected downloads
+- Hashed passwords for shared files
+- Hashed admin credentials in the server's intended security model
+- Admin authentication
+- Configurable upload limits
+- Link expiry
+- Local file storage
+
+> FriendDrop is beta software. Do not use it for highly sensitive files unless you understand and accept the risks.
+
+### Antivirus Warning
+
+Windows Defender or another antivirus program may warn about an unsigned `FriendDrop.exe`.
+
+An antivirus warning does not automatically prove that a program is malware.
+
+For maximum safety:
+
+1. Download releases from this GitHub repository.
+2. Inspect the source code.
+3. Scan the executable with your antivirus.
+4. Verify the SHA-256 checksum when provided.
+5. Do not use modified copies from unofficial websites.
+
+## 🧪 Verify a Release
+
+On Windows PowerShell:
+
+```powershell
+Get-FileHash .\FriendDrop.exe -Algorithm SHA256
+```
+
+Compare the result with the checksum supplied with the release.
+
+## 🛠️ Run From Source
+
+If you prefer not to use the launcher:
 
 ```powershell
 git clone https://github.com/Sahal2727/FriendDrop-Beta.git
@@ -111,91 +224,14 @@ Then open:
 http://localhost:8787
 ```
 
-## 🌐 Public sharing
+See the [Complete Installation Guide](docs/INSTALL.md) for more details.
 
-FriendDrop can use a Cloudflare Quick Tunnel to make the local server reachable from the internet.
-
-The tunnel address can change when the application is restarted. For permanent hosting, use a properly configured named Cloudflare Tunnel and your own domain.
-
-**Never expose your admin password or private files publicly.**
-
-## 🔄 How it works
-
-```text
-Your PC
-  │
-  ├── FriendDrop server
-  │       │
-  │       └── Stores uploaded files locally
-  │
-  └── Cloudflare Quick Tunnel
-          │
-          ▼
-       Internet
-          │
-          ▼
-      Your friend
-```
-
-FriendDrop is self-hosted: your computer provides the storage and server.
-
-## 🔒 Security
-
-FriendDrop includes:
-
-- Password-protected downloads
-- Hashed admin credentials
-- Configurable upload limits
-- Link expiry
-- Local file storage
-- No requirement to upload your files to a third-party storage provider
-
-### Antivirus warning
-
-Windows Defender or another antivirus product may sometimes warn about an unsigned `.exe`, especially when it is downloaded from the internet.
-
-This does **not automatically mean the program is malware**.
-
-For maximum transparency:
-
-1. Inspect the source code.
-2. Build the launcher yourself.
-3. Compare the SHA-256 checksum when appropriate.
-4. Scan the downloaded file with your antivirus.
-5. Do not use modified copies from unofficial websites.
-
-No developer can honestly guarantee that software will be detected as safe by every antivirus product on every computer.
-
-## 🧪 Verify the release
-
-On Windows PowerShell:
-
-```powershell
-Get-FileHash .\FriendDrop.exe -Algorithm SHA256
-```
-
-Compare the result with `release/SHA256SUMS.txt`.
-
-## 🛠️ Building the launcher
-
-The launcher source is included in:
-
-```text
-launcher/
-```
-
-Build instructions are available in:
-
-```text
-docs/BUILD.md
-```
-
-## 📂 Project structure
+## 📂 Project Structure
 
 ```text
 FriendDrop-Beta/
 ├── launcher/          # Windows launcher source
-├── server/            # FriendDrop web server
+├── server/            # FriendDrop server
 ├── assets/            # Application assets
 ├── docs/              # Documentation
 ├── release/           # Release files/checksums
@@ -207,9 +243,9 @@ FriendDrop-Beta/
 
 ## ⚖️ Legal
 
-FriendDrop is provided as open-source software.
+FriendDrop is open-source software.
 
-You are responsible for how you deploy and use it. Do not use FriendDrop to share copyrighted material without permission, illegal content, stolen data, malware, or other material that violates applicable law.
+You are responsible for how you use and deploy it. Do not use FriendDrop to share copyrighted material without permission, illegal content, stolen data, malware, or other material that violates applicable law.
 
 See:
 
