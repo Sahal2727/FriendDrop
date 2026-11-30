@@ -8,7 +8,7 @@
 
 > 🆕 **v1.1.0-beta:** large-file uploads now use 8 MiB chunks with automatic retries, so a 1 GB file does not have to be sent as one HTTP request.
 
-[Features](#features) · [Releases](#releases) · [Installation](#installation) · [How-it-works](#how-it-works) · [Security](#security) · [Legal](#legal) · [Contributing](#contributing)
+[Features](#features) · [Admin Panel](#admin-panel) · [Releases](#releases) · [Installation](#installation) · [How-it-works](#how-it-works) · [Security](#security) · [Legal](#legal) · [Contributing](#contributing)
 
 ---
 
@@ -24,6 +24,24 @@
 - 🧩 Open-source code
 - ⚙️ Configurable storage and file-size limits
 - 🔄 Chunked uploads to handle files larger than a single proxy request
+
+## ⚙️ Admin Panel
+
+FriendDrop has a simple **Admin Panel** where you can manage your server.
+
+After starting FriendDrop, open the Admin Panel and sign in with your admin password.
+
+From the Admin Panel, you can:
+
+- 📊 Check your storage usage
+- 📁 See the files stored on your server
+- 🗑️ Delete files you no longer need
+- ⚙️ Change storage and file-size limits
+- 🔐 Manage your server securely
+
+**In simple words:** the Admin Panel is the place where you control and manage your FriendDrop server.
+
+> 🔒 Keep your admin password private. Never share it with friends or include it in screenshots.
 
 ## 📸 Screenshots
 
