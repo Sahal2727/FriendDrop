@@ -6,7 +6,7 @@
 
 **FriendDrop** lets you upload files to your own computer and share them with friends using a simple link. It is designed to be lightweight, easy to understand, and self-hosted.
 
-[Features](#features) · [Installation](#installation) · [How-it-works](#how-it-works) · [Security](#security) · [Legal](#legal) · [Contributing](#contributing)
+[Features](#features) · [Releases](#releases) · [Installation](#installation) · [How-it-works](#how-it-works) · [Security](#security) · [Legal](#legal) · [Contributing](#contributing)
 
 ---
 
@@ -32,6 +32,22 @@ docs/screenshots/
 ├── upload.png
 └── download.png
 ```
+
+## 📦 Releases
+
+Official FriendDrop builds are published on the GitHub **Releases** page.
+
+👉 **[View all FriendDrop releases](../../releases)**
+
+Each release may include:
+
+- 🖥️ `FriendDrop.exe` — Windows launcher
+- 🔐 `SHA256SUMS.txt` — checksum for verifying the download
+- 📝 Release notes describing changes, fixes, and known issues
+
+> ⚠️ **Beta notice:** FriendDrop is still under active development. Always read the release notes before installing a new version, and keep backups of important files.
+
+The `release/` folder in this repository contains release-related files for development/reference. **The GitHub Releases page is the official place for users to download published versions.**
 
 ## 🚀 Installation
 

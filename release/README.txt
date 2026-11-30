@@ -1,10 +1,9 @@
-FriendDrop Windows release
+FriendDrop Release Files
+========================
 
-Run FriendDrop.exe.
+Official user downloads are published through the GitHub Releases page:
 
-Requirements:
-- Windows 10/11
-- Node.js LTS
-- cloudflared for public internet links
+../../releases
 
-See the repository README for installation, security, terms, and verification instructions.
+This folder contains release-related files kept in the repository for development/reference.
+For users, download the version marked as a GitHub Release and read its release notes before installing.
