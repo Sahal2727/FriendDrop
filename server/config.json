@@ -1,0 +1,10 @@
+{
+  "storageLimitBytes": 10737418240,
+  "maxFileSizeBytes": 5368709120,
+  "expiryHours": 72,
+  "serverName": "FriendDrop Beta",
+  "adminUsername": "admin",
+  "adminPassword": "CHANGE-ME",
+  "publicBaseUrl": "http://localhost:8787",
+  "apiBaseUrl": "http://localhost:8787"
+}
