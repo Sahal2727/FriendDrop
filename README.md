@@ -81,7 +81,7 @@ The `release/` folder in this repository contains release-related files for deve
 ### Option 2 — Run from source
 
 ```powershell
-git clone https://github.com/YOUR-USERNAME/FriendDrop-Beta.git
+git clone https://github.com/Sahal2727/FriendDrop-Beta.git
 cd FriendDrop-Beta\server
 npm install
 npm start
