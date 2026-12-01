@@ -1,10 +1,6 @@
 FriendDrop Release Files
 ========================
 
-Official user downloads are published through the GitHub Releases page:
+The recommended Windows launcher for v1.2.0-beta is START_FRIENDDROP.bat.
 
-../../releases
-
-This beta release adds chunked uploads so large files are sent as multiple small HTTP requests instead of one huge request.
-
-For users, download the version marked as a GitHub Release and read its release notes before installing.
+The ready-to-use release contains server source in a nested server.zip inside the FriendDrop-v1.2.0-beta folder. Leave server.zip beside START_FRIENDDROP.bat; the launcher extracts it automatically on first start. This release does not rely on FriendDrop.exe. Install Node.js LTS and cloudflared, extract the outer ZIP, then double-click START_FRIENDDROP.bat. See docs/INSTALL.md and release/RELEASE-NOTES-v1.2.0-beta.md for details.

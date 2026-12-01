@@ -1,21 +1,15 @@
 # Build
 
-The repository contains the FriendDrop server and Windows launcher source.
+FriendDrop v1.2.0-beta is distributed as source with a Windows BAT launcher. It no longer builds or ships FriendDrop.exe.
 
 ## Server
 
-```powershell
-cd server
-npm install
-npm start
-```
+    cd server
+    npm install
+    npm start
 
-## Launcher
+## Windows launcher
 
-The launcher source is in `launcher/`.
+The launcher is START_FRIENDDROP.bat. It opens the lightweight PowerShell/Windows Forms URL window from START_FRIENDDROP.ps1. Node.js and Cloudflare start as hidden background processes.
 
-Build it using the Go toolchain and the documented Windows resource/icon process used for the release.
-
-The release executable is stored under `release/`.
-
-Always build and test releases from a clean checkout.
+The launcher waits for the local /health endpoint before opening the Quick Tunnel and reads both cloudflared output streams to find its public URL.
