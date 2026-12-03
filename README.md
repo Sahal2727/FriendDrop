@@ -84,7 +84,7 @@ FriendDrop does not include these programs.
 
 ### 2️⃣ Download and extract
 
-Download **FriendDrop v1.0.zip** from the [FriendDrop-Beta Releases page](https://github.com/Sahal2727/FriendDrop-Beta/releases).
+Download **FriendDrop v1.0.zip** from the [FriendDrop Releases page](https://github.com/Sahal2727/FriendDrop-Beta/releases).
 
 Right-click the outer ZIP in File Explorer, select **Extract All…**, and extract it to a folder you can write to, such as **C:\FriendDrop**. Open the extracted **FriendDrop-v1.0** folder.
 
