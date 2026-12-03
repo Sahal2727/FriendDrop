@@ -1,6 +1,6 @@
 # Build
 
-FriendDrop v1.2.0-beta is distributed as source with a Windows BAT launcher. It no longer builds or ships FriendDrop.exe.
+FriendDrop v1.0.0 is distributed as source with a Windows BAT launcher. It no longer builds or ships FriendDrop.exe.
 
 ## Server
 

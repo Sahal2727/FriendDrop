@@ -52,7 +52,7 @@ function Fail([string]$message, [string[]]$paths = @()) {
 }
 
 $form = New-Object Windows.Forms.Form
-$form.Text = 'FriendDrop v1.2.0-beta'; $form.StartPosition = 'CenterScreen'
+$form.Text = 'FriendDrop v1.0.0'; $form.StartPosition = 'CenterScreen'
 $form.ClientSize = New-Object Drawing.Size(560,385); $form.MinimumSize = New-Object Drawing.Size(560,385); $form.MaximumSize = New-Object Drawing.Size(560,385)
 $form.FormBorderStyle = 'FixedDialog'; $form.MaximizeBox = $false; $form.BackColor = [Drawing.Color]::FromArgb(246,248,251)
 $form.Font = New-Object Drawing.Font('Segoe UI',10)
@@ -62,7 +62,7 @@ if (Test-Path $icon) { try { $form.Icon = New-Object Drawing.Icon($icon) } catch
 $brand = New-Object Windows.Forms.Label
 $brand.Text = 'FriendDrop'; $brand.Font = New-Object Drawing.Font('Segoe UI Semibold',20,[Drawing.FontStyle]::Bold); $brand.ForeColor = [Drawing.Color]::FromArgb(30,45,66); $brand.Location = New-Object Drawing.Point(30,22); $brand.Size = New-Object Drawing.Size(300,38); $form.Controls.Add($brand)
 $version = New-Object Windows.Forms.Label
-$version.Text = 'v1.2.0-beta'; $version.Font = New-Object Drawing.Font('Segoe UI',9); $version.ForeColor = [Drawing.Color]::FromArgb(105,119,137); $version.Location = New-Object Drawing.Point(410,34); $version.Size = New-Object Drawing.Size(115,22); $version.TextAlign = 'MiddleRight'; $form.Controls.Add($version)
+$version.Text = 'v1.0.0'; $version.Font = New-Object Drawing.Font('Segoe UI',9); $version.ForeColor = [Drawing.Color]::FromArgb(105,119,137); $version.Location = New-Object Drawing.Point(410,34); $version.Size = New-Object Drawing.Size(115,22); $version.TextAlign = 'MiddleRight'; $form.Controls.Add($version)
 
 $card = New-Object Windows.Forms.Panel
 $card.Location = New-Object Drawing.Point(25,78); $card.Size = New-Object Drawing.Size(510,205); $card.BackColor = [Drawing.Color]::White; $card.BorderStyle = 'FixedSingle'; $form.Controls.Add($card)

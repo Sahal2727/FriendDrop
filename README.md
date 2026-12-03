@@ -1,5 +1,3 @@
-> **Download FriendDrop from GitHub Releases only.** Use the prepared release package for your version; avoid **Code → Download ZIP** to reduce missing-file and version-mismatch setup problems. [Open FriendDrop Releases](https://github.com/Sahal2727/FriendDrop-Beta/releases).
-
 <p align="center">
   <img src="assets/FriendDrop-logo.png" alt="FriendDrop logo" width="440">
 </p>
@@ -86,21 +84,15 @@ FriendDrop does not include these programs.
 
 ### 2️⃣ Download and extract
 
-Download the **FriendDrop v1.2.0-beta ready-to-use ZIP** from the [FriendDrop-Beta Releases page](https://github.com/Sahal2727/FriendDrop-Beta/releases). Use the release download only; avoid **Code → Download ZIP** to reduce setup issues caused by missing or mismatched files.
+Download the **FriendDrop v1.2.0-beta ready-to-use ZIP** supplied with this project. If the maintainer publishes the release on GitHub, its ZIP will be on the [FriendDrop-Beta Releases page](https://github.com/Sahal2727/FriendDrop-Beta/releases).
 
 Right-click the outer ZIP in File Explorer, select **Extract All…**, and extract it to a folder you can write to, such as **C:\FriendDrop**. Open the extracted **FriendDrop-v1.2.0-beta** folder.
 
 ### 3️⃣ Start FriendDrop
 
-Before launching, manually extract the bundled **server.zip** into the FriendDrop project folder and install its dependencies using the steps below.
+Double-click **START_FRIENDDROP.bat**. A small URL-focused window opens. The launcher hides the Node.js, PowerShell helper, npm, and Cloudflare terminal windows.
 
-The release includes **server.zip** inside the project folder. Right-click `server.zip`, select **Extract All…**, and set the destination to the extracted FriendDrop project folder. The archive contains a `server` folder. Open that folder (the one containing `server.js` and `package.json`), open PowerShell there, and run:
-
-```powershell
-npm install
-```
-
-After installation finishes, double-click **START_FRIENDDROP.bat**. The launcher starts FriendDrop using the extracted server and its installed dependencies.
+The release includes the server as **server.zip** inside the project folder. Leave it beside START_FRIENDDROP.bat. On first launch, the hidden helper unpacks it automatically, then installs server dependencies in the background if needed. You do not need to unzip server.zip yourself.
 
 ### 4️⃣ Copy your link and share
 
@@ -129,8 +121,6 @@ Your files are **not** saved to a FriendDrop cloud account. Your PC provides the
 You can adjust supported limits and expiry settings in the Admin Panel. Leave enough free disk space and keep your own backups of important files.
 
 ## 🔐 First-time admin setup
-
-Open the Admin Panel at <http://localhost:8787/admin-panel.html> while FriendDrop is running.
 
 The default Admin Panel login is:
 
@@ -168,7 +158,7 @@ No. Your PC and FriendDrop must stay on and online.
 Not necessarily. Copy the new URL from the launcher after starting FriendDrop again.
 
 **Do I need to open server.zip myself?**  
-Yes. Manually extract it into the project folder so it creates `server`, then run `npm install` in that folder before starting FriendDrop.
+No. Leave it beside START_FRIENDDROP.bat. The launcher extracts it automatically on first start.
 
 **What if the URL does not appear?**  
 Check that Node.js, cloudflared, and your internet connection are working. The launcher shows an error if startup fails. See the [installation guide](docs/INSTALL.md) for help.

@@ -1,7 +1,7 @@
 # FriendDrop Terms and Conditions
 
-**Project:** FriendDrop Beta  
-**Release:** v1.2.0-beta  
+**Project:** FriendDrop  
+**Release:** v1.0.0  
 **Last updated:** 2026-12-01
 
 These Terms describe expectations for downloading, installing, modifying, and running FriendDrop. Read them together with the project’s MIT License in the LICENSE file, the Privacy Policy, and the Security Policy.
@@ -49,7 +49,7 @@ If your unlawful or unauthorized use causes a third-party claim against the proj
 
 ## 6. Security and credentials
 
-FriendDrop is beta software. It may contain defects or security weaknesses. Change the default administrator password immediately, use unique passwords, keep the host and dependencies updated, limit who receives a tunnel URL, and do not treat a share password as a substitute for protecting the host.
+FriendDrop software may contain defects or security weaknesses. Change the default administrator password immediately, use unique passwords, keep the host and dependencies updated, limit who receives a tunnel URL, and do not treat a share password as a substitute for protecting the host.
 
 Do not expose the Admin Panel publicly unless you have assessed the risks and configured your installation appropriately. Do not upload data that you cannot afford to lose or that you are not authorized to handle.
 
