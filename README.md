@@ -2,7 +2,7 @@
   <img src="assets/FriendDrop-logo.png" alt="FriendDrop logo" width="440">
 </p>
 
-<h1 align="center">FriendDrop Beta</h1>
+<h1 align="center">FriendDrop</h1>
 
 <p align="center">
   <strong>📁 Your PC. Your files. Your share links.</strong><br>
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <strong>🧪 v1.2.0-beta</strong> &nbsp; • &nbsp;
+  <strong>🎉 v1.0</strong> &nbsp; • &nbsp;
   <strong>🖥️ Windows</strong> &nbsp; • &nbsp;
   <strong>☁️ Cloudflare Quick Tunnel</strong>
 </p>
@@ -84,15 +84,21 @@ FriendDrop does not include these programs.
 
 ### 2️⃣ Download and extract
 
-Download the **FriendDrop v1.2.0-beta ready-to-use ZIP** supplied with this project. If the maintainer publishes the release on GitHub, its ZIP will be on the [FriendDrop-Beta Releases page](https://github.com/Sahal2727/FriendDrop-Beta/releases).
+Download **FriendDrop v1.0.zip** from the [FriendDrop-Beta Releases page](https://github.com/Sahal2727/FriendDrop-Beta/releases).
 
-Right-click the outer ZIP in File Explorer, select **Extract All…**, and extract it to a folder you can write to, such as **C:\FriendDrop**. Open the extracted **FriendDrop-v1.2.0-beta** folder.
+Right-click the outer ZIP in File Explorer, select **Extract All…**, and extract it to a folder you can write to, such as **C:\FriendDrop**. Open the extracted **FriendDrop-v1.0** folder.
 
 ### 3️⃣ Start FriendDrop
 
-Double-click **START_FRIENDDROP.bat**. A small URL-focused window opens. The launcher hides the Node.js, PowerShell helper, npm, and Cloudflare terminal windows.
+Before starting FriendDrop, manually extract **server.zip** into the project folder and install the server dependencies using the steps below.
 
-The release includes the server as **server.zip** inside the project folder. Leave it beside START_FRIENDDROP.bat. On first launch, the hidden helper unpacks it automatically, then installs server dependencies in the background if needed. You do not need to unzip server.zip yourself.
+The release includes **server.zip** inside the project folder. Right-click it, choose **Extract All…**, and extract it into the project folder. This creates the **server** folder. Open PowerShell in that folder and run:
+
+```powershell
+npm install
+```
+
+When installation finishes, double-click **START_FRIENDDROP.bat**. Keep the launcher open while you are hosting.
 
 ### 4️⃣ Copy your link and share
 
@@ -122,12 +128,14 @@ You can adjust supported limits and expiry settings in the Admin Panel. Leave en
 
 ## 🔐 First-time admin setup
 
+Open the Admin Panel at <http://localhost:8787/admin-panel.html> while FriendDrop is running.
+
 The default Admin Panel login is:
 
 - **Username:** admin
 - **Password:** CHANGE-ME
 
-Change the password immediately and use one that is unique. In v1.2.0-beta, the admin username and password are stored in <code>server/config.json</code> on the host PC. Protect the FriendDrop folder and never publish or send that file.
+Change the password immediately and use one that is unique. In v1.0, the admin username and password are stored in <code>server/config.json</code> on the host PC. Protect the FriendDrop folder and never publish or send that file.
 
 Anyone with your public URL can reach the FriendDrop pages. Share the URL carefully. A file’s download password protects that share; it does not make the host PC private.
 
@@ -144,7 +152,7 @@ Anyone with your public URL can reach the FriendDrop pages. Share the URL carefu
               ▼
        🌍 Friend's browser
 
-Cloudflare Quick Tunnel URLs are temporary and can change after a restart. The v1.2.0-beta launcher supports this Quick Tunnel flow only.
+Cloudflare Quick Tunnel URLs are temporary and can change after a restart. The v1.0 launcher supports this Quick Tunnel flow only.
 
 ## 🙋 Quick answers
 
@@ -158,7 +166,8 @@ No. Your PC and FriendDrop must stay on and online.
 Not necessarily. Copy the new URL from the launcher after starting FriendDrop again.
 
 **Do I need to open server.zip myself?**  
-No. Leave it beside START_FRIENDDROP.bat. The launcher extracts it automatically on first start.
+Yes. Manually extract it into the project folder, then run 
+pm install in the server folder before starting FriendDrop.
 
 **What if the URL does not appear?**  
 Check that Node.js, cloudflared, and your internet connection are working. The launcher shows an error if startup fails. See the [installation guide](docs/INSTALL.md) for help.
@@ -172,6 +181,6 @@ Check that Node.js, cloudflared, and your internet connection are working. The l
 - 🤝 [Contributing guidelines](CONTRIBUTING.md)
 - 💬 [Community Code of Conduct](CODE_OF_CONDUCT.md)
 - 📄 [MIT License](LICENSE)
-- 📝 [v1.2.0-beta release notes](release/RELEASE-NOTES-v1.2.0-beta.md)
+- 📝 [v1.0 release notes](release/RELEASE-NOTES-v1.0.md)
 
-> 🧪 FriendDrop is beta software. Keep backups, change the default admin password, and share only files you are authorized to distribute.
+> 🎉 FriendDrop v1.0 is the first stable release. Keep backups, change the default admin password, and share only files you are authorized to distribute.

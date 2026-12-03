@@ -1,4 +1,4 @@
-# FriendDrop v1.0.0 — Quick Install and Use
+# FriendDrop v1.0 — Quick Install and Use
 
 This guide is for a Windows user who wants to host files from their own PC.
 
@@ -8,7 +8,7 @@ Your PC runs the FriendDrop server and stores the uploaded files. Cloudflare Qui
 
     Friend's browser -> Cloudflare Quick Tunnel -> Your PC -> FriendDrop files on your disk
 
-The one-click launcher in v1.0.0 supports **Cloudflare Quick Tunnel only**. It does not configure another tunnel provider or a custom-domain tunnel. The public URL can change whenever you restart FriendDrop.
+The one-click launcher in v1.0 supports **Cloudflare Quick Tunnel only**. It does not configure another tunnel provider or a custom-domain tunnel. The public URL can change whenever you restart FriendDrop.
 
 Your PC must stay on, awake, connected to the internet, and running FriendDrop while friends use the link. Your disk space and internet upload bandwidth are used.
 
@@ -24,10 +24,10 @@ Follow the installer prompts and accept the default options. FriendDrop does not
 
 ## 2. Download and extract FriendDrop
 
-1. Download the FriendDrop v1.0.0 ZIP from the download link provided with this project. If the maintainer publishes a GitHub release asset, it will be on the [FriendDrop-Beta Releases page](https://github.com/Sahal2727/FriendDrop-Beta/releases).
+1. Download the FriendDrop v1.0 ZIP from the download link provided with this project. If the maintainer publishes a GitHub release asset, it will be on the [FriendDrop-Beta Releases page](https://github.com/Sahal2727/FriendDrop-Beta/releases).
 2. In File Explorer, right-click the ZIP and select **Extract All…**.
 3. Choose a folder you can write to, for example C:\FriendDrop.
-4. Select **Extract**. Open the extracted FriendDrop-v1.0.0 folder.
+4. Select **Extract**. Open the extracted FriendDrop-v1.0 folder.
 
 The outer ZIP contains server.zip beside START_FRIENDDROP.bat. Leave server.zip in that folder. Do not open or extract it manually; the launcher unpacks it into the server folder on first start.
 
@@ -51,7 +51,7 @@ The default first login is:
 
 Open the public URL in your browser, find the Admin Panel, sign in, and change the password immediately. Choose a unique password that you do not use elsewhere. Do not send the admin password to friends.
 
-**Protect the FriendDrop folder:** v1.0.0 stores the administrator username and password in server/config.json. Do not share that file or put the FriendDrop folder in a public/shared folder.
+**Protect the FriendDrop folder:** v1.0 stores the administrator username and password in server/config.json. Do not share that file or put the FriendDrop folder in a public/shared folder.
 
 ## 5. Upload and share a file
 
@@ -63,11 +63,11 @@ Open the public URL in your browser, find the Admin Panel, sign in, and change t
 
 Uploads are stored on your PC:
 
-    FriendDrop-v1.0.0\server\data\files
+    FriendDrop-v1.0\server\data\files
 
 File information is stored in:
 
-    FriendDrop-v1.0.0\server\data\meta
+    FriendDrop-v1.0\server\data\meta
 
 The files are not saved to a FriendDrop cloud account. The default storage cap is 10 GB total; the default maximum file size is 5 GB. Large files upload in 8 MiB chunks. Shares expire after 72 hours by default. The Admin Panel lets you change supported limits and expiry settings.
 

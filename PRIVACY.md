@@ -1,7 +1,7 @@
 # Privacy Policy
 
 **Last updated:** 2026-12-01  
-**Applies to:** FriendDrop v1.0.0 source and launcher
+**Applies to:** FriendDrop v1.0 source and launcher
 
 FriendDrop is self-hosted software. The computer on which you run it is the host. The project author does not receive the files on that computer through normal FriendDrop operation.
 

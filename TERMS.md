@@ -1,7 +1,7 @@
 # FriendDrop Terms and Conditions
 
 **Project:** FriendDrop  
-**Release:** v1.0.0  
+**Release:** v1.0  
 **Last updated:** 2026-12-01
 
 These Terms describe expectations for downloading, installing, modifying, and running FriendDrop. Read them together with the project’s MIT License in the LICENSE file, the Privacy Policy, and the Security Policy.

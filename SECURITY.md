@@ -10,13 +10,13 @@ Open a private security report through GitHub's security features when available
 
 FriendDrop is self-hosted software. Keep Windows, Node.js, FriendDrop, and dependencies updated. Use a unique administrator password and limit who receives the public tunnel URL. A tunnel makes the server reachable from the internet; do not expose the Admin Panel unless you understand and accept the risks.
 
-In v1.0.0, the administrator username and password are stored in server/config.json. Protect the host's Windows account and the extracted project folder. Do not share or publish that file. Use an administrator password you do not use anywhere else.
+In v1.0, the administrator username and password are stored in server/config.json. Protect the host's Windows account and the extracted project folder. Do not share or publish that file. Use an administrator password you do not use anywhere else.
 
 Keep backups of important files. Do not treat password-protected download links as a replacement for host security.
 
 ## Release downloads
 
-Download releases only from the official FriendDrop-Beta GitHub Releases page. v1.0.0 uses START_FRIENDDROP.bat and does not include or rely on FriendDrop.exe. The project does not publish an EXE checksum for this release.
+Download releases only from the official FriendDrop-Beta GitHub Releases page. v1.0 uses START_FRIENDDROP.bat and does not include or rely on FriendDrop.exe. The project does not publish an EXE checksum for this release.
 
 ## Large uploads
 
