@@ -167,7 +167,7 @@ Not necessarily. Copy the new URL from the launcher after starting FriendDrop ag
 
 **Do I need to open server.zip myself?**  
 Yes. Manually extract it into the project folder, then run 
-pm install in the server folder before starting FriendDrop.
+npm install in the server folder before starting FriendDrop.
 
 **What if the URL does not appear?**  
 Check that Node.js, cloudflared, and your internet connection are working. The launcher shows an error if startup fails. See the [installation guide](docs/INSTALL.md) for help.
