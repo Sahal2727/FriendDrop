@@ -84,7 +84,7 @@ FriendDrop does not include these programs.
 
 ### 2️⃣ Download and extract
 
-Download **FriendDrop v1.0.zip** from the [FriendDrop Releases page](https://github.com/Sahal2727/FriendDrop-Beta/releases).
+Download **FriendDrop v1.0.zip** from the [FriendDrop-Beta Releases page](https://github.com/Sahal2727/FriendDrop-Beta/releases).
 
 Right-click the outer ZIP in File Explorer, select **Extract All…**, and extract it to a folder you can write to, such as **C:\FriendDrop**. Open the extracted **FriendDrop-v1.0** folder.
 
@@ -167,7 +167,7 @@ Not necessarily. Copy the new URL from the launcher after starting FriendDrop ag
 
 **Do I need to open server.zip myself?**  
 Yes. Manually extract it into the project folder, then run 
-npm install in the server folder before starting FriendDrop.
+pm install in the server folder before starting FriendDrop.
 
 **What if the URL does not appear?**  
 Check that Node.js, cloudflared, and your internet connection are working. The launcher shows an error if startup fails. See the [installation guide](docs/INSTALL.md) for help.
