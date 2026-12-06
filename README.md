@@ -1,186 +1,93 @@
-<p align="center">
-  <img src="assets/FriendDrop-logo.png" alt="FriendDrop logo" width="440">
-</p>
-
-<h1 align="center">FriendDrop</h1>
-
-<p align="center">
-  <strong>📁 Your PC. Your files. Your share links.</strong><br>
-  Lightweight, password-protected file sharing hosted from your own Windows computer.
-</p>
-
-<p align="center">
-  <strong>🎉 v1.0</strong> &nbsp; • &nbsp;
-  <strong>🖥️ Windows</strong> &nbsp; • &nbsp;
-  <strong>☁️ Cloudflare Quick Tunnel</strong>
-</p>
-
-<p align="center">
-  <a href="#-features">Features</a> ·
-  <a href="#-screenshots">Screenshots</a> ·
-  <a href="#-quick-start">Quick start</a> ·
-  <a href="#-your-pc-hosts-the-files">Your storage</a> ·
-  <a href="docs/INSTALL.md">Full guide</a>
-</p>
+<div align="center">
+  <img src="assets/FriendDrop-logo.png" alt="FriendDrop logo" width="420">
+  <h1>FriendDrop v1.1</h1>
+  <p><strong>Share big files directly from your own Windows PC. 🔒📁</strong></p>
+  <p>Private, password-protected file sharing with your PC in control.</p>
+</div>
 
 ---
 
-## 👋 What is FriendDrop?
+## ✨ What is FriendDrop?
 
-FriendDrop lets you upload a file to **your own PC** and share it with another person through a link protected by a download password.
+FriendDrop turns your Windows PC into a personal file-sharing server. Choose a file, protect it with a download password, and share the generated link. The file stays on your PC while your recipient downloads it.
 
-Your Windows computer runs the FriendDrop server and stores the uploaded files on its own disk. A **Cloudflare Quick Tunnel** gives your friends a temporary public URL to reach your server.
+FriendDrop uses Cloudflare Quick Tunnel to provide a public link. The free Quick Tunnel URL is temporary and can change whenever you restart FriendDrop. Your PC must stay on, connected to the internet, and running FriendDrop while someone uploads or downloads a file.
 
-> ⚠️ **This release supports Cloudflare Quick Tunnel only.** The one-click launcher does not configure other tunnel providers or custom-domain tunnels. The public URL can change when FriendDrop restarts.
+## 🚀 Download FriendDrop
 
-## ✨ Features
+**Download the latest ZIP from [GitHub Releases](https://github.com/Sahal2727/FriendDrop/releases).** Releases contain the ready-to-use download. Avoid downloading the repository source with **Code → Download ZIP**; that is intended for developers and may not match the prepared release package.
 
-- 📁 **Share files from your PC** — uploads stay on the host computer.
-- 🔐 **Password-protected downloads** — choose a password for each file share.
-- 🔄 **Chunked large uploads** — files upload in 8 MiB chunks, with retries for failed chunks.
-- ⏱️ **Automatic expiry** — shares expire after the configured period.
-- ⚙️ **Admin Panel** — manage files, storage and file-size limits, expiry, URLs, and your admin password.
-- ☁️ **Cloudflare Quick Tunnel** — give friends a temporary public HTTPS URL.
-- 📱 **Works in a browser** — friends can open the sharing page from phones and computers.
-- 🪟 **Simple Windows launcher** — double-click START_FRIENDDROP.bat and copy the URL from the small launcher window.
+## 🧰 Install and start
 
-## 📸 Screenshots
+### First use
 
-A quick look at the FriendDrop website in this repository:
+1. Download `FriendDrop-v1.1.zip` from the [Releases page](https://github.com/Sahal2727/FriendDrop/releases).
+2. In File Explorer, right-click the ZIP and choose **Extract All…**. Choose a folder where your Windows account can create files, then select **Extract**.
+3. Open the extracted `FriendDrop-v1.1` folder.
+4. Double-click **`START_FRIENDDROP.bat`**.
+5. On the first launch, FriendDrop automatically extracts the included `server.zip` and uses the packaged server dependencies. It reuses Node.js and cloudflared if they are already installed; it downloads the official Windows Node.js LTS runtime or Cloudflare `cloudflared` client only when either is missing. An internet connection is needed only for missing downloads. No manual server extraction is needed.
+6. Wait for the FriendDrop window to show **FriendDrop is ready to share** and display your temporary Cloudflare link.
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <strong>📁 Choose a file</strong><br><br>
-      <img src="docs/screenshots/01-file-selected.png" alt="FriendDrop file selection and password form" width="480">
-    </td>
-    <td align="center" width="50%">
-      <strong>🔗 Share the generated link</strong><br><br>
-      <img src="docs/screenshots/02-share-link-created.png" alt="FriendDrop share link created" width="480">
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <strong>🔐 Recipient password screen</strong><br><br>
-      <img src="docs/screenshots/03-password-download.png" alt="Password-protected FriendDrop download screen" width="480">
-    </td>
-    <td align="center" width="50%">
-      <strong>🚀 Large-file upload progress</strong><br><br>
-      <img src="docs/screenshots/04-chunked-large-upload.png" alt="FriendDrop large-file chunk upload progress" width="480">
-    </td>
-  </tr>
-</table>
+If a runtime is downloaded, the launcher saves it in the extracted FriendDrop folder. Later launches reuse it and skip completed setup steps. Keep the full folder together and do not launch the program from the ZIP preview.
 
-## 🚀 Quick start
+### Every time you share
 
-### 1️⃣ Install the two requirements
+1. Double-click `START_FRIENDDROP.bat` and wait for the public link.
+2. Open the link, choose a file, set a download password, and create the share link.
+3. Send the recipient the share link and password separately.
+4. Keep FriendDrop running until the recipient has finished downloading.
+5. When finished, click **Stop Server** or close the FriendDrop window.
 
-On the Windows PC that will host your files, install:
+## ⚡ Faster large uploads
 
-- [Node.js LTS](https://nodejs.org/)
-- [Cloudflare cloudflared](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/)
+FriendDrop v1.1 uploads files in **32 MiB chunks, with two chunks in flight at once**. This reduces waiting between requests while keeping each request below Cloudflare Quick Tunnel's 100 MB per-request limit. Your PC, disk, and internet upload connection still affect the actual speed.
 
-FriendDrop does not include these programs.
+## 🛠️ Admin Panel
 
-### 2️⃣ Download and extract
+Open the public FriendDrop link, then visit **`/admin-panel.html`** on the same address to manage settings. For example, when the local server is running on your PC, use:
 
-Download **FriendDrop v1.0.zip** from the [FriendDrop-Beta Releases page](https://github.com/Sahal2727/FriendDrop-Beta/releases).
+`http://localhost:8787/admin-panel.html`
 
-Right-click the outer ZIP in File Explorer, select **Extract All…**, and extract it to a folder you can write to, such as **C:\FriendDrop**. Open the extracted **FriendDrop-v1.0** folder.
+The default first-login credentials are `admin` / `CHANGE-ME`. **Change the default admin password before sharing FriendDrop publicly.** Do not share your admin password or your `server/config.json` file.
 
-### 3️⃣ Start FriendDrop
+## 📦 Default limits and storage
 
-Before starting FriendDrop, manually extract **server.zip** into the project folder and install the server dependencies using the steps below.
+- 🗄️ Storage limit: **10 GB total**
+- 📄 Maximum file size: **5 GB per file**
+- ⏳ Share expiry: **72 hours** by default; configurable in the Admin Panel
+- 🔐 Download links can be password-protected
+- 💻 Files are stored on the host PC in `server/data/files`
 
-The release includes **server.zip** inside the project folder. Right-click it, choose **Extract All…**, and extract it into the project folder. This creates the **server** folder. Open PowerShell in that folder and run:
+Keep enough free disk space. The host PC uses its own disk and internet upload bandwidth. The recipient's download must finish before the share expires or is deleted.
 
-```powershell
-npm install
-```
+## ℹ️ Important notes
 
-When installation finishes, double-click **START_FRIENDDROP.bat**. Keep the launcher open while you are hosting.
+- FriendDrop v1.1 is for **Windows 10/11, 64-bit**.
+- The first launch needs an internet connection only if Node.js LTS or cloudflared is missing. The packaged server dependencies work offline.
+- FriendDrop currently uses **Cloudflare Quick Tunnel**. Its public URL can change after a restart; share the new URL each time.
+- Keep the PC awake and online while recipients use a share. Closing the launcher stops the server and public link.
+- Do not share files you do not have permission to distribute. Use a strong, unique download password and send it through a separate channel.
+- FriendDrop is self-hosted: you control the computer and storage, and you are responsible for keeping the PC, data, and credentials secure.
 
-### 4️⃣ Copy your link and share
+## 🧯 Troubleshooting
 
-Wait for the launcher to show the Cloudflare URL, then click **Copy Link**. Paste the URL into your own browser or send it to the people you choose.
+- **The first setup fails:** confirm the PC is online, close FriendDrop, and double-click `START_FRIENDDROP.bat` again. The setup can resume from already downloaded files.
+- **Windows asks about a downloaded program:** FriendDrop downloads the official Node.js runtime and cloudflared executable during first setup. Review the publisher/source details before allowing them to run.
+- **The public link does not appear:** wait up to a minute after the local server starts, check your internet connection, then restart FriendDrop.
+- **Port 8787 is already in use:** close another FriendDrop instance or the program using that port, then launch again.
+- **An upload fails:** check available disk space, your internet upload connection, and the configured file/storage limits.
+- **A recipient cannot download:** keep the host PC and FriendDrop online, then verify the link, password, and expiry time.
 
-Keep the launcher window open while you are hosting. Click **Stop Server** or close the window when you are finished.
+## 🧑‍💻 Project links
 
-## 💾 Your PC hosts the files
+- 📥 [Download releases](https://github.com/Sahal2727/FriendDrop/releases)
+- 🏠 [FriendDrop repository](https://github.com/Sahal2727/FriendDrop)
+- 🐛 [Report a bug](https://github.com/Sahal2727/FriendDrop/issues)
 
-FriendDrop uses the storage on the computer where it is running:
+## 📄 License
 
-- 📦 Uploaded files: <code>server/data/files</code>
-- 🧾 File details and expiry: <code>server/data/meta</code>
+See [LICENSE](LICENSE) for the project license. See [TERMS.md](TERMS.md), [PRIVACY.md](PRIVACY.md), and [SECURITY.md](SECURITY.md) for the related project information.
 
-Your files are **not** saved to a FriendDrop cloud account. Your PC provides the disk space and internet upload bandwidth. Keep it powered on, awake, online, and running FriendDrop until your friends finish downloading.
+---
 
-### Default limits
-
-| 📊 Setting | Default |
-| --- | ---: |
-| Total storage | 10 GB |
-| Maximum size per file | 5 GB |
-| Share expiry | 72 hours |
-| Chunk size | 8 MiB |
-
-You can adjust supported limits and expiry settings in the Admin Panel. Leave enough free disk space and keep your own backups of important files.
-
-## 🔐 First-time admin setup
-
-Open the Admin Panel at <http://localhost:8787/admin-panel.html> while FriendDrop is running.
-
-The default Admin Panel login is:
-
-- **Username:** admin
-- **Password:** CHANGE-ME
-
-Change the password immediately and use one that is unique. In v1.0, the admin username and password are stored in <code>server/config.json</code> on the host PC. Protect the FriendDrop folder and never publish or send that file.
-
-Anyone with your public URL can reach the FriendDrop pages. Share the URL carefully. A file’s download password protects that share; it does not make the host PC private.
-
-## 🌐 How public sharing works
-
-    🖥️ Your PC and its disk
-              │
-              ▼
-       FriendDrop server
-              │
-              ▼
-     Cloudflare Quick Tunnel
-              │
-              ▼
-       🌍 Friend's browser
-
-Cloudflare Quick Tunnel URLs are temporary and can change after a restart. The v1.0 launcher supports this Quick Tunnel flow only.
-
-## 🙋 Quick answers
-
-**Do my files go to FriendDrop cloud storage?**  
-No. They stay in the data folders on your host PC.
-
-**Can friends download files if my PC is off?**  
-No. Your PC and FriendDrop must stay on and online.
-
-**Will the URL stay the same after a restart?**  
-Not necessarily. Copy the new URL from the launcher after starting FriendDrop again.
-
-**Do I need to open server.zip myself?**  
-Yes. Manually extract it into the project folder, then run 
-pm install in the server folder before starting FriendDrop.
-
-**What if the URL does not appear?**  
-Check that Node.js, cloudflared, and your internet connection are working. The launcher shows an error if startup fails. See the [installation guide](docs/INSTALL.md) for help.
-
-## 📚 Guides and project information
-
-- 🚀 [Quick installation and hosting guide](docs/INSTALL.md)
-- ⚖️ [Terms and Conditions](TERMS.md)
-- 🕵️ [Privacy Policy](PRIVACY.md)
-- 🛡️ [Security Policy](SECURITY.md)
-- 🤝 [Contributing guidelines](CONTRIBUTING.md)
-- 💬 [Community Code of Conduct](CODE_OF_CONDUCT.md)
-- 📄 [MIT License](LICENSE)
-- 📝 [v1.0 release notes](release/RELEASE-NOTES-v1.0.md)
-
-> 🎉 FriendDrop v1.0 is the first stable release. Keep backups, change the default admin password, and share only files you are authorized to distribute.
+<p align="center">Made for simple, direct sharing. Your PC. Your files. Your control. 💙</p>

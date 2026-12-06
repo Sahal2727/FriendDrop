@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 Add-Type -AssemblyName System.Net.Http
@@ -7,22 +7,14 @@ $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $server = Join-Path $root 'server'
 $localUrl = 'http://127.0.0.1:8787'
 $configPath = Join-Path $server 'config.json'
-$cloudflared = $null
-$fixed = 'C:\cloudflared\cloudflared-windows-amd64.exe'
-if (Test-Path $fixed) { $cloudflared = $fixed } else {
-    $cf = Get-Command cloudflared -ErrorAction SilentlyContinue
-    if ($cf) { $cloudflared = $cf.Source }
-}
-$node = Get-Command node.exe -ErrorAction SilentlyContinue
-if (-not $node) { $node = Get-Command node -ErrorAction SilentlyContinue }
-$nodePath = if ($node) { $node.Source } else { $null }
-
+$script:cloudflared = $null
+$script:nodePath = $null
 $base = Join-Path $env:TEMP ('FriendDrop-' + [guid]::NewGuid().ToString('N'))
 $serverOut = "$base-server-out.log"; $serverErr = "$base-server-error.log"
 $tunnelOut = "$base-tunnel-out.log"; $tunnelErr = "$base-tunnel-error.log"
 $installOut = "$base-install-out.log"; $installErr = "$base-install-error.log"
 $extractOut = "$base-extract-out.log"; $extractErr = "$base-extract-error.log"
-$script:extractProcess = $null; $script:installProcess = $null; $script:serverProcess = $null; $script:tunnelProcess = $null
+$script:setupProcess = $null; $script:serverProcess = $null; $script:tunnelProcess = $null
 $script:phase = 'Starting'; $script:started = Get-Date; $script:url = $null
 $script:healthTask = $null; $script:lastHealth = [datetime]::MinValue
 $script:httpClient = New-Object System.Net.Http.HttpClient
@@ -34,7 +26,7 @@ function Set-Status([string]$text, [string]$detail = '') {
     $detailBox.Visible = -not [string]::IsNullOrWhiteSpace($detail)
 }
 function Stop-Children {
-    foreach ($p in @($script:tunnelProcess,$script:serverProcess,$script:installProcess,$script:extractProcess)) {
+    foreach ($p in @($script:tunnelProcess,$script:serverProcess,$script:setupProcess)) {
         if ($null -ne $p) { try { if (-not $p.HasExited) { Start-Process -FilePath taskkill.exe -ArgumentList "/PID $($p.Id) /T /F" -WindowStyle Hidden -Wait; $p.WaitForExit(1500) } } catch { try { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue } catch {} } }
     }
 }
@@ -52,7 +44,7 @@ function Fail([string]$message, [string[]]$paths = @()) {
 }
 
 $form = New-Object Windows.Forms.Form
-$form.Text = 'FriendDrop v1.0'; $form.StartPosition = 'CenterScreen'
+$form.Text = 'FriendDrop v1.1'; $form.StartPosition = 'CenterScreen'
 $form.ClientSize = New-Object Drawing.Size(560,385); $form.MinimumSize = New-Object Drawing.Size(560,385); $form.MaximumSize = New-Object Drawing.Size(560,385)
 $form.FormBorderStyle = 'FixedDialog'; $form.MaximizeBox = $false; $form.BackColor = [Drawing.Color]::FromArgb(246,248,251)
 $form.Font = New-Object Drawing.Font('Segoe UI',10)
@@ -62,7 +54,7 @@ if (Test-Path $icon) { try { $form.Icon = New-Object Drawing.Icon($icon) } catch
 $brand = New-Object Windows.Forms.Label
 $brand.Text = 'FriendDrop'; $brand.Font = New-Object Drawing.Font('Segoe UI Semibold',20,[Drawing.FontStyle]::Bold); $brand.ForeColor = [Drawing.Color]::FromArgb(30,45,66); $brand.Location = New-Object Drawing.Point(30,22); $brand.Size = New-Object Drawing.Size(300,38); $form.Controls.Add($brand)
 $version = New-Object Windows.Forms.Label
-$version.Text = 'v1.0'; $version.Font = New-Object Drawing.Font('Segoe UI',9); $version.ForeColor = [Drawing.Color]::FromArgb(105,119,137); $version.Location = New-Object Drawing.Point(410,34); $version.Size = New-Object Drawing.Size(115,22); $version.TextAlign = 'MiddleRight'; $form.Controls.Add($version)
+$version.Text = 'v1.1'; $version.Font = New-Object Drawing.Font('Segoe UI',9); $version.ForeColor = [Drawing.Color]::FromArgb(105,119,137); $version.Location = New-Object Drawing.Point(410,34); $version.Size = New-Object Drawing.Size(115,22); $version.TextAlign = 'MiddleRight'; $form.Controls.Add($version)
 
 $card = New-Object Windows.Forms.Panel
 $card.Location = New-Object Drawing.Point(25,78); $card.Size = New-Object Drawing.Size(510,205); $card.BackColor = [Drawing.Color]::White; $card.BorderStyle = 'FixedSingle'; $form.Controls.Add($card)
@@ -94,41 +86,32 @@ $timer = New-Object Windows.Forms.Timer; $timer.Interval = 500
 $timer.Add_Tick({
     if ($script:phase -in @('Stopped','Failed')) { return }
     if ($script:phase -eq 'Starting') {
-        if (-not (Test-Path (Join-Path $server 'server.js'))) {
-            $extractScript = Join-Path $root 'EXTRACT_SERVER.ps1'
-            if (-not (Test-Path $extractScript) -or -not (Test-Path (Join-Path $root 'server.zip'))) { Fail 'The server files or server.zip are missing. Re-extract the complete FriendDrop ZIP.'; return }
-            $script:phase = 'Extracting'; $script:started = Get-Date; Set-Status 'Preparing server files…' 'Unpacking the included server.zip. This runs in the background.'
-            try {
-                Remove-Item $extractOut,$extractErr -Force -ErrorAction SilentlyContinue
-                $extractArgs = '-NoLogo -NoProfile -ExecutionPolicy Bypass -File "' + $extractScript + '"'
-                $script:extractProcess = Start-Process -FilePath powershell.exe -ArgumentList $extractArgs -WorkingDirectory $root -WindowStyle Hidden -RedirectStandardOutput $extractOut -RedirectStandardError $extractErr -PassThru
-                $stopButton.Enabled = $true
-            } catch { Fail "Could not unpack server.zip: $($_.Exception.Message)" @($extractOut,$extractErr); return }
-            return
-        }
-        if (-not $nodePath) { Fail 'Node.js was not found. Install Node.js LTS, then start FriendDrop again.'; return }
-        if (-not $cloudflared) { Fail 'cloudflared was not found. Install it or add it to PATH, then start FriendDrop again.'; return }
-        if (-not (Test-Path (Join-Path $server 'node_modules'))) {
-            $script:phase = 'Installing'; $script:started = Get-Date; Set-Status 'Installing server dependencies…' 'First run may take a minute. Setup runs in the background.'
-            try { $script:installProcess = Start-Process -FilePath $env:ComSpec -ArgumentList '/d /s /c "npm install --no-audit --no-fund"' -WorkingDirectory $server -WindowStyle Hidden -RedirectStandardOutput $installOut -RedirectStandardError $installErr -PassThru; $stopButton.Enabled = $true } catch { Fail "Could not start npm install: $($_.Exception.Message)"; return }
-            return
-        }
-        $script:phase = 'StartingServer'
+        $setupScript = Join-Path $root 'SETUP_FRIENDDROP.ps1'
+        if (-not (Test-Path $setupScript) -or -not (Test-Path (Join-Path $root 'server.zip'))) { Fail 'FriendDrop setup files are missing. Re-extract the complete FriendDrop ZIP.'; return }
+        $script:phase = 'Bootstrapping'; $script:started = Get-Date
+        Set-Status 'Preparing FriendDrop for first use…' 'First launch checks for installed runtimes and prepares any missing files. Later launches reuse the setup.'
+        try {
+            Remove-Item $installOut,$installErr -Force -ErrorAction SilentlyContinue
+            $setupArgs = '-NoLogo -NoProfile -ExecutionPolicy Bypass -File "' + $setupScript + '" -ProjectRoot "' + $root + '"'
+            $script:setupProcess = Start-Process -FilePath powershell.exe -ArgumentList $setupArgs -WorkingDirectory $root -WindowStyle Hidden -RedirectStandardOutput $installOut -RedirectStandardError $installErr -PassThru
+            $stopButton.Enabled = $true
+        } catch { Fail "Could not start first-run setup: $($_.Exception.Message)"; return }
+        return
     }
-    if ($script:phase -eq 'Extracting') {
-        if ($script:extractProcess.HasExited) {
-            if ($script:extractProcess.ExitCode -ne 0 -or -not (Test-Path (Join-Path $server 'server.js'))) { Fail 'Could not unpack server.zip. Make sure the complete ZIP was extracted and try again.' @($extractOut,$extractErr); return }
-            $script:phase = 'Starting'
-        } elseif (((Get-Date) - $script:started).TotalMinutes -gt 3) { Fail 'Extracting server.zip took too long. The archive may be damaged.' @($extractOut,$extractErr); return } else { return }
-    }
-    if ($script:phase -eq 'Installing') {
-        if ($script:installProcess.HasExited) {
-            if ($script:installProcess.ExitCode -ne 0) { Fail 'Dependency installation failed. Check your internet connection and try again.' @($installOut,$installErr); return }
+    if ($script:phase -eq 'Bootstrapping') {
+        if ($script:setupProcess.HasExited) {
+            $runtimeStatePath = Join-Path $root 'runtime\frienddrop-runtime.json'
+            if (-not (Test-Path $runtimeStatePath)) { Fail 'First-run setup did not create its runtime settings. Check the setup output and try again.' @($installOut,$installErr); return }
+            try { $runtimeState = Get-Content -LiteralPath $runtimeStatePath -Raw | ConvertFrom-Json } catch { Fail 'FriendDrop could not read the runtime settings created during setup.' @($installOut,$installErr); return }
+            $script:nodePath = $runtimeState.nodePath
+            $script:cloudflared = $runtimeState.cloudflaredPath
+            if (-not (Test-Path $script:nodePath) -or -not (Test-Path $script:cloudflared) -or -not (Test-Path (Join-Path $server 'server.js')) -or -not (Test-Path (Join-Path $server 'node_modules\express'))) { Fail 'First-run setup finished, but a required runtime or server file is missing. Try setup again.' @($installOut,$installErr); return }
+            # A setup shell may report a nonzero exit despite writing its success marker. Trust the marker and required files.
             $script:phase = 'StartingServer'
-        } elseif (((Get-Date) - $script:started).TotalMinutes -gt 5) { Fail 'Dependency installation timed out after five minutes.' @($installOut,$installErr); return } else { return }
+        } elseif (((Get-Date) - $script:started).TotalMinutes -gt 15) { Fail 'First-run setup timed out. Check your internet connection and try again.' @($installOut,$installErr); return } else { return }
     }
     if ($script:phase -eq 'StartingServer') {
-        try { Remove-Item $serverOut,$serverErr -Force -ErrorAction SilentlyContinue; $script:serverProcess = Start-Process -FilePath $nodePath -ArgumentList 'server.js' -WorkingDirectory $server -WindowStyle Hidden -RedirectStandardOutput $serverOut -RedirectStandardError $serverErr -PassThru; $script:phase = 'WaitingForServer'; $script:started = Get-Date; $script:lastHealth = [datetime]::MinValue; $stopButton.Enabled = $true; Set-Status 'Starting the local server…' } catch { Fail "Could not start Node.js: $($_.Exception.Message)"; return }
+        try { Remove-Item $serverOut,$serverErr -Force -ErrorAction SilentlyContinue; $script:serverProcess = Start-Process -FilePath $script:nodePath -ArgumentList 'server.js' -WorkingDirectory $server -WindowStyle Hidden -RedirectStandardOutput $serverOut -RedirectStandardError $serverErr -PassThru; $script:phase = 'WaitingForServer'; $script:started = Get-Date; $script:lastHealth = [datetime]::MinValue; $stopButton.Enabled = $true; Set-Status 'Starting the local server…' } catch { Fail "Could not start Node.js: $($_.Exception.Message)"; return }
     }
     if ($script:phase -eq 'WaitingForServer') {
         if ($script:serverProcess.HasExited) { Fail "The local server stopped unexpectedly (exit code $($script:serverProcess.ExitCode))." @($serverOut,$serverErr); return }
@@ -150,7 +133,7 @@ $timer.Add_Tick({
         }
     }
     if ($script:phase -eq 'StartingTunnel') {
-        try { Remove-Item $tunnelOut,$tunnelErr -Force -ErrorAction SilentlyContinue; $script:tunnelProcess = Start-Process -FilePath $cloudflared -ArgumentList @('tunnel','--url',$localUrl) -WorkingDirectory $root -WindowStyle Hidden -RedirectStandardOutput $tunnelOut -RedirectStandardError $tunnelErr -PassThru; $script:phase = 'WaitingForTunnel'; $script:started = Get-Date; Set-Status 'Server is ready. Connecting Cloudflare…' } catch { Fail "Could not start cloudflared: $($_.Exception.Message)"; return }
+        try { Remove-Item $tunnelOut,$tunnelErr -Force -ErrorAction SilentlyContinue; $script:tunnelProcess = Start-Process -FilePath $script:cloudflared -ArgumentList @('tunnel','--url',$localUrl) -WorkingDirectory $root -WindowStyle Hidden -RedirectStandardOutput $tunnelOut -RedirectStandardError $tunnelErr -PassThru; $script:phase = 'WaitingForTunnel'; $script:started = Get-Date; Set-Status 'Server is ready. Connecting Cloudflare…' } catch { Fail "Could not start cloudflared: $($_.Exception.Message)"; return }
     }
     if ($script:phase -in @('WaitingForTunnel','Ready')) {
         if ($script:tunnelProcess.HasExited -and -not $script:url) { Fail "Cloudflare Quick Tunnel stopped unexpectedly (exit code $($script:tunnelProcess.ExitCode))." @($tunnelOut,$tunnelErr); return }
@@ -169,7 +152,5 @@ $timer.Add_Tick({
         }
     }
 })
-if (-not $nodePath) { Fail 'Node.js was not found. Install Node.js LTS, then start FriendDrop again.' }
-elseif (-not $cloudflared) { Fail 'cloudflared was not found. Install it or add it to PATH, then start FriendDrop again.' }
-else { $timer.Start() }
+$timer.Start()
 [void]$form.ShowDialog()
